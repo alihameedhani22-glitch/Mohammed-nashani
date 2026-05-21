@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بردها - الهندسة المتقدمة للتكييف والتبريد</title>
+    <style>
+        :root {
+            --main-blue: #0099ff;
+            --dark-blue: #0a2540;
+            --light-bg: #f4f7f6;
+            --white: #ffffff;
+            --accent-orange: #ff9900;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-blue);
+            padding-bottom: 60px;
+        }
+
+        /* 🌟 تصميم شاشة السيبلاش (Splash Screen) 🌟 */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #061524 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            color: var(--white);
+            transition: opacity 0.8s ease, visibility 0.8s;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .splash-logo {
+            font-size: 70px;
+            margin-bottom: 20px;
+            animation: spin-pulse 2.5s infinite ease-in-out;
+        }
+
+        .splash-title {
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--main-blue);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .splash-subtitle {
+            font-size: 20px;
+            color: #cbd5e0;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .splash-loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--main-blue);
+            animation: spin 1s infinite linear;
+        }
+
+        /* حركات السيبلاش */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-pulse {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        /* الهيدر / شريط التنقل */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--main-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--dark-blue);
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-blue);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--main-blue);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #11375c 100%);
+            color: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: var(--main-blue);
+        }
+
+        .badge {
+            background-color: var(--main-blue);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* حاويات الأقسام العامة */
+        .section-container {
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--dark-blue);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--main-blue);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* تصميم الحاسبة الذكية */
+        .calculator-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--main-blue);
+        }
+
+        .calc-btn {
+            width: 100%;
+            background-color: var(--main-blue);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .calc-btn:hover {
+            background-color: #0077cc;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e6f4ff;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+            color: #0055b3;
+        }
+
+        /* تصميم نموذج الحجز الذكي */
+        .booking-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .submit-booking-btn {
+            width: 100%;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* تصميم قسم النصائح التفاعلي */
+        .accordion-item {
+            background-color: var(--white);
+            margin-bottom: 10px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .accordion-header {
+            background-color: #eef2f5;
+            padding: 15px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .accordion-header:hover {
+            background-color: #e2e8f0;
+        }
+
+        .accordion-content {
+            padding: 20px;
+            display: none;
+            line-height: 1.6;
+            background-color: var(--white);
+            border-top: 1px solid #edf2f7;
+        }
+
+        /* الأزرار العائمة في أسفل الشاشة للموبايل */
+        .floating-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            z-index: 999;
+        }
+
+        .floating-btn {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .floating-call { background-color: var(--main-blue); }
+        .floating-wa { background-color: #25d366; }
+
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; }
+            .nav-links { gap: 12px; font-size: 14px; }
+            .hero h1 { font-size: 28px; }
+            .splash-title { font-size: 32px; }
+            .splash-subtitle { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-logo">❄️🛠️</div>
+        <div class="splash-title">ورشة بردها</div>
+        <div class="splash-subtitle">بإدارة المهندس محمد المشعاني</div>
+        <div class="splash-loader"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            ❄️ بردها <span>بإدارة المهندس محمد المشعاني</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#calc">حاسبة الأحمال</a></li>
+            <li><a href="#booking">حجز صيانة</a></li>
+            <li><a href="#tips">نصائح هندسية</a></li>
+        </ul>
+    </header>
+
+    <section class="hero">
+        <div class="badge">نصلحها من أول مرة 🛠️</div>
+        <h1>مركز بردها الهندسي للتبريد</h1>
+        <p>تطبيق خدمات الصيانة الذكية وحساب أحجام التكييف بدقة هندسية.</p>
+    </section>
+
+    <section class="section-container" id="calc">
+        <h2 class="section-title">حاسبة طن التكييف الذكية</h2>
+        <p style="text-align: center; margin-bottom: 20px; color: #718096;">أدخل أبعاد غرفتك لمعرفة حجم المكيف المناسب هندسياً:</p>
+        
+        <div class="calculator-box">
+            <div class="form-group">
+                <label>طول الغرفة (بالمتر):</label>
+                <input type="number" id="room-length" placeholder="مثال: 5" min="1">
+            </div>
+            <div class="form-group">
+                <label>عرض الغرفة (بالمتر):</label>
+                <input type="number" id="room-width" placeholder="مثال: 4" min="1">
+            </div>
+            <div class="form-group">
+                <label>طبيعة المكان والحرارة:</label>
+                <select id="room-type">
+                    <option value="1.2">طبيعي (غرفة نوم / مكان مظلل)</option>
+                    <option value="1.4">حار جداً (صالة بواجهة زجاجية / طابق أخير)</option>
+                </select>
+            </div>
+            <button class="calc-btn" onclick="calculateTonnage()">احسب الحجم المطلوب الآن 📐</button>
+            
+            <div class="result-box" id="calc-result"></div>
+        </div>
+    </section>
+
+    <section class="section-container" style="background-color: #eef2f5;" id="booking">
+        <h2 class="section-title">طلب صيانة وإصلاح فوري</h2>
+        <div class="booking-box">
+            <div class="form-group">
+                <label>اسمك الكريم:</label>
+                <input type="text" id="cust-name" placeholder="الاسم الثنائي">
+            </div>
+            <div class="form-group">
+                <label>نوع الجهاز:</label>
+                <select id="device-type" onchange="handleDeviceChange()">
+                    <option value="سبلت">سبلت (جداري/كنتوري)</option>
+                    <option value="ثلاجة منزلية">ثلاجة</option>
+                    <option value="مجمدة">مجمدة</option>
+                    <option value="منظومة تبريد مركزي">تبريد مركزي</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label id="brand-label">ماركة أو شركة السبلت (اختياري):</label>
+                <input type="text" id="device-brand" placeholder="مثال: حافظ، إل جي، جري، توسوت...">
+            </div>
+            <div class="form-group">
+                <label>وصف المشكلة (العطل):</label>
+                <textarea id="issue-desc" rows="3" placeholder="مثال: الجهاز لا يبرد / يخرج صوت قوي / ليك غاز"></textarea>
+            </div>
+            <button class="submit-booking-btn" onclick="sendToWhatsApp()">
+                إرسال التفاصيل وحجز موعد عبر الـ WhatsApp 💬
+            </button>
+        </div>
+    </section>
+
+    <section class="section-container" id="tips">
+        <h2 class="section-title">إرشادات هندسية تهمك</h2>
+        
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>لماذا يضعف تبريد السبلت فجأة؟</span>
+                <span>▼</span>
+            </div>
+            <div class="accordion-content">
+                غالباً ما يعود السبب إلى انسداد الفلاتر الداخلية بالأتربة مما يعيق تدفق الهواء، أو بسبب انخفاض شحنة الغاز نتيجة وجود تسريب دقيق، أو اتساخ القطعة الخارجية مما يؤدي لارتفاع حرارة الضاغط وفصله تلقائياً.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>كم مرة يجب غسيل وصيانة المكيف?</span>
+                <span>▼</span>
+            </div>
+            <div class="accordion-content">
+                ينصح هندسياً بتنظيف الفلاتر الداخلية كل أسبوعين في مواسم الاستخدام العالي، وإجراء غسيل شامل للقطعتين الداخلية والخارجية بواسطة ضغط الماء مرة واحدة بداية الصيف ومرة عند نهاية الموسم.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>نصيحة للحفاظ على الثلاجات والمجمدات:</span>
+                <span>▼</span>
+            </div>
+            <div class="accordion-content">
+                احرص على ترك مسافة لا تقل عن 10 إلى 15 سم بين ظهر الثلاجة والحائط لضمان تهوية "المكثف" وتبريد الماتور بشكل مستمر، وتجنب فتح الأبواب بشكل متكرر وغير مبرر.
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>بإدارة المهندس محمد المشعاني | هاتف: 07708274518</p>
+        <p style="margin-top: 5px; font-size: 12px; opacity: 0.6;">جميع الحقوق محفوظة © ورشة بردها 2026</p>
+    </footer>
+
+    <div class="floating-actions">
+        <a href="tel:07708274518" class="floating-btn floating-call">📞 اتصال مباشر</a>
+        <a href="https://wa.me/9647708274518" class="floating-btn floating-wa" target="_blank">💬 محادثة واتساب</a>
+    </div>
+
+    <script>
+        // 🏁 كود التحكم في شاشة السيبلاش وإخفائها بعد 3 ثوانٍ
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+            }, 3000); // 3000 ملي ثانية تعني 3 ثوانٍ كاملة
+        });
+
+        function handleDeviceChange() {
+            const deviceType = document.getElementById('device-type').value;
+            const brandLabel = document.getElementById('brand-label');
+            const brandInput = document.getElementById('device-brand');
+            
+            if (deviceType === 'سبلت') {
+                brandLabel.innerText = 'ماركة أو شركة السبلت (اختياري):';
+                brandInput.placeholder = 'مثال: حافظ، إل جي، جري، توسوت...';
+            } else if (deviceType === 'ثلاجة منزلية') {
+                brandLabel.innerText = 'ماركة أو شركة الثلاجة (اختياري):';
+                brandInput.placeholder = 'مثال: بيكو، هيتاشي، سامسونج، إل جي...';
+            } else if (deviceType === 'مجمدة') {
+                brandLabel.innerText = 'ماركة أو شركة المجمدة (اختياري):';
+                brandInput.placeholder = 'مثال: كرافت، دي فاو، عشتار...';
+            } else {
+                brandLabel.innerText = 'ماركة المنظومة أو الشركة (اختياري):';
+                brandInput.placeholder = 'مثال: دايكن، يورك، كاريير...';
+            }
+        }
+
+        function calculateTonnage() {
+            const length = parseFloat(document.getElementById('room-length').value);
+            const width = parseFloat(document.getElementById('room-width').value);
+            const factor = parseFloat(document.getElementById('room-type').value);
+            const resultBox = document.getElementById('calc-result');
+
+            if (!length || !width) {
+                resultBox.style.display = 'block';
+                resultBox.style.backgroundColor = '#ffe6e6';
+                resultBox.style.color = '#cc0000';
+                resultBox.innerText = 'الرجاء إدخال الطول والعرض أولاً لمعادلة الحساب.';
+                return;
+            }
+
+            const area = length * width;
+            const btu = area * 3 * 300 * factor; 
+            const tons = (btu / 12000).toFixed(1);
+
+            resultBox.style.display = 'block';
+            resultBox.style.backgroundColor = '#e6f4ff';
+            resultBox.style.color = '#0055b3';
+            resultBox.innerHTML = `مساحة الغرفة: ${area} متر مربع.<br>الحجم الهندسي المقترح لجهازك هو: <span style="font-size:22px; color:var(--accent-orange);">${tons} طن</span>.`;
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('cust-name').value;
+            const device = document.getElementById('device-type').value;
+            const brand = document.getElementById('device-brand').value || 'غير محدد';
+            const desc = document.getElementById('issue-desc').value;
+
+            if(!name || !desc) {
+                alert('الرجاء كتابة اسمك ووصف المشكلة حتى نتمكن من مساعدتك.');
+                return;
+            }
+
+            const phone = "9647708274518"; 
+            
+            const text = `مرحباً مهندس محمد، أود حجز موعد صيانة عبر تطبيق ورشة بردها:%0A%0A` +
+                         `👤 الاسم: ${name}%0A` +
+                         `⚙️ نوع الجهاز: ${device}%0A` +
+                         `🏷️ ماركة/نوع الجهاز: ${brand}%0A` +
+                         `🛠️ المشكلة: ${desc}`;
+
+            window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+        }
+
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isVisible = content.style.display === 'block';
+            
+            document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+            
+            content.style.display = isVisible ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
